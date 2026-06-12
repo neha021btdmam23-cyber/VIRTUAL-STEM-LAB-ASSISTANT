@@ -1,0 +1,80 @@
+import streamlit as st
+import random
+
+# Title and intro
+st.title("🔬 Virtual STEM Lab Assistant")
+st.subheader("Learn, Experiment, Innovate with AI!")
+
+st.write("""
+Welcome to your AI-powered STEM Lab!  
+Here you can run virtual experiments, take quizzes, and get personalized guidance.
+""")
+
+# Sidebar navigation
+menu = st.sidebar.radio("Choose a section:", ["Home", "Physics Lab", "Chemistry Lab", "Math Tutor", "Quiz"])
+
+# Physics Lab Simulation
+if menu == "Physics Lab":
+    st.header("⚡ Physics Lab Simulation")
+    st.write("Experiment with optics: Adjust lens focal length and see results.")
+
+    focal_length = st.slider("Select focal length (cm)", 5, 50, 20)
+    st.write(f"📏 You chose focal length: {focal_length} cm")
+
+    if focal_length < 15:
+        st.success("Result: The image is magnified and virtual.")
+    elif focal_length < 30:
+        st.info("Result: The image is real and inverted.")
+    else:
+        st.warning("Result: The image is diminished and real.")
+
+# Chemistry Lab Simulation
+elif menu == "Chemistry Lab":
+    st.header("🧪 Chemistry Lab Simulation")
+    st.write("Mix chemicals and observe reactions!")
+
+    chem1 = st.selectbox("Choose first chemical", ["HCl", "NaOH", "AgNO3", "NaCl"])
+    chem2 = st.selectbox("Choose second chemical", ["HCl", "NaOH", "AgNO3", "NaCl"])
+
+    if chem1 and chem2:
+        if (chem1 == "HCl" and chem2 == "NaOH") or (chem1 == "NaOH" and chem2 == "HCl"):
+            st.success("Reaction: Neutralization → Salt + Water")
+        elif (chem1 == "AgNO3" and chem2 == "NaCl") or (chem1 == "NaCl" and chem2 == "AgNO3"):
+            st.success("Reaction: Precipitation → White precipitate of AgCl")
+        else:
+            st.info("No significant reaction observed.")
+
+# Math Tutor
+elif menu == "Math Tutor":
+    st.header("📐 AI Math Tutor")
+    st.write("Solve problems interactively!")
+
+    num = st.number_input("Enter a number:", 1, 100, 10)
+    st.write(f"Square of {num} is {num**2}")
+    st.write(f"Cube of {num} is {num**3}")
+
+# Quiz Section
+elif menu == "Quiz":
+    st.header("📝 STEM Quiz")
+    st.write("Test your knowledge!")
+
+    questions = {
+        "What is the chemical symbol for water?": "H2O",
+        "Speed of light in vacuum (m/s)?": "3e8",
+        "Derivative of x^2?": "2x"
+    }
+
+    q = random.choice(list(questions.keys()))
+    st.write(f"Question: {q}")
+    answer = st.text_input("Your Answer:")
+
+    if answer:
+        if answer.strip().lower() == questions[q].lower():
+            st.success("✅ Correct!")
+        else:
+            st.error(f"❌ Incorrect. Correct answer: {questions[q]}")
+
+# Home
+else:
+    st.image("https://copilot.microsoft.com/th/id/BCO.2d8a9a75-b510-41b5-9899-1c2b16a308e6.png", caption="Virtual STEM Lab Assistant")
+    st.write("Choose a lab from the sidebar to start experimenting!")
